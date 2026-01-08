@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4" style="max-width: 600px; margin: auto;">
+        <h3 class="text-center mb-4">Edit Profile</h3>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <!-- Username -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" name="username" value="{{ user.username }}" required>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="email" value="{{ user.email }}" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" name="phone" value="{{ user.phone }}" required>
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="mb-3">
+                <label class="form-label">Current Profile Picture</label><br>
+                
+                {% if user.profile_pic %}
+                    <img id="profilePreview" src="{{ user.profile_pic.url }}" 
+                         class="rounded-circle border" width="120" height="120" alt="Profile Picture">
+                {% else %}
+                    <img id="profilePreview" src="https://via.placeholder.com/120" 
+                         class="rounded-circle border" width="120" height="120" alt="Default Profile">
+                {% endif %}
+
+                <div class="mt-2">
+                    <label class="form-label">Upload Picture</label> 
+                    <input type="file" class="form-control" name="profile_pic" accept="image/*" onchange="previewProfileImage(event)">
+                </div>
+            </div>
+
+            <!-- Resume Upload -->
+            <div class="mb-3">
+                <label class="form-label">Upload Resume (PDF/DOCX)</label>
+                <input type="file" class="form-control" name="resume" accept=".pdf,.doc,.docx">
+            </div>
+
+            <!-- Bio -->
+            <div class="mb-3">
+                <label class="form-label">Bio</label>
+                <textarea class="form-control" name="bio" rows="3">{{ user.bio }}</textarea>
+            </div>
+
+            <!-- Skills -->
+            <div class="mb-3">
+                <label class="form-label">Skills</label>
+                <input type="text" class="form-control" name="skills" value="{{ user.skills }}">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100">Update Profile</button>
+        </form>
+    </div>
+</div>
+
+<!-- JavaScript for Profile Picture Preview -->
+<script>
+    function previewProfileImage(event) {
+        var output = document.getElementById('profilePreview');
+        output.src = URL.createObjectURL(event.target.files[0]);
+        output.onload = function () {
+            URL.revokeObjectURL(output.src);
+        }
+    }
+</script>
+
+{% endblock %}
